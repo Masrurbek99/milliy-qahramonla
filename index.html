@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10-Mavzu: Vatanimiz milliy qahramonlari — Interaktiv Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #fefce8 50%, #fdf2f8 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --primary: #0284c7;
+      --primary-light: #e0f2fe;
+      --accent: #f59e0b;
+      --accent-light: #fef3c7;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --success: #10b981;
+      --success-bg: #d1fae5;
+      --danger: #ef4444;
+      --danger-bg: #fee2e2;
+      --border: #e2e8f0;
+      --shadow: 0 12px 32px -8px rgba(14, 116, 144, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px 16px 60px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .hero {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-light);
+      color: #b45309;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 650px;
+    }
+
+    /* Sticky Progress Bar */
+    .status-bar {
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .progress-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #0284c7, #10b981);
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .score-pill {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    /* Question Cards */
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .q-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .q-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 10px;
+    }
+
+    .q-topic {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #f8fafc;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 18px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: #f0f9ff;
+      border-color: #7dd3fc;
+      transform: translateX(4px);
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) .opt-letter {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .explanation {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #f0fdf4;
+      border-left: 4px solid var(--success);
+      font-size: 0.9rem;
+      color: #166534;
+      display: none;
+    }
+
+    .explanation.wrong-note {
+      background: #fffbeb;
+      border-left-color: var(--accent);
+      color: #92400e;
+    }
+
+    /* Final Result Box */
+    .result-box {
+      margin-top: 32px;
+      background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 100%);
+      border: 2px solid #bae6fd;
+      border-radius: 24px;
+      padding: 32px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .result-box h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    .result-score {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 12px 0;
+    }
+
+    .restart-btn {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #ffffff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .restart-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(2, 132, 199, 0.35);
+    }
+
+    @media (min-width: 640px) {
+      .options {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header class="hero">
+    <div class="badge">O'zbekistonning eng yangi tarixi • 10-Mavzu</div>
+    <h1>Vatanimiz milliy qahramonlari</h1>
+    <p>To‘maris va Spitamendan Amir Temur va Temuriylargacha bo‘lgan buyuk jasorat tarixi yuzasidan 20 ta interaktiv test savoli.</p>
+  </header>
+
+  <div class="status-bar">
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span id="progress-text">Bajarildi: 0 / 20</span>
+        <span id="percent-text">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+    <div class="score-pill" id="score-pill">Ball: 0 / 20</div>
+  </div>
+
+  <main class="quiz-list" id="quiz-container"></main>
+
+  <section class="result-box" id="result-box">
+    <h2>Test yakunlandi!</h2>
+    <p id="result-msg">Ajoyib natija!</p>
+    <div class="result-score" id="final-score">0 / 20</div>
+    <button class="restart-btn" onclick="resetQuiz()">Testni qayta boshlash</button>
+  </section>
+</div>
+
+<script>
+  const questions = [
+    {
+      topic: "Mustaqillik va milliy qahramon",
+      q: "O‘zbekiston Respublikasining davlat mustaqilligi qachon Oliy Kengash tomonidan e’lon qilingan?",
+      options: ["1991-yil 31-avgust", "1991-yil 1-sentabr", "1992-yil 8-dekabr", "1992-yil 14-yanvar"],
+      answer: 0,
+      note: "1991-yil 31-avgustda Oliy Kengash O‘zbekistonning davlat mustaqilligini e’lon qildi."
+    },
+    {
+      topic: "Ahamoniylar bosqiniga qarshi kurash",
+      q: "Mil. avv. 530-yilda massagetlar malikasi To‘maris qaysi hukmdorning qo‘shinini mag‘lub etgan?",
+      options: ["Doro I", "Kir II", "Aleksandr Makedonskiy", "Kserks"],
+      answer: 1,
+      note: "Mil. avv. 530-yilda To‘maris Kir II ning «sovchilik» taklifini rad etib, jangda uning qo‘shinini yenggan."
+    },
+    {
+      topic: "Ahamoniylar istilosi",
+      q: "Qaysi yunon tarixchisi Ahamoniylar davrida Akes daryosi suvi uchun qo‘shimcha to‘lov undirilganini yozib qoldirgan?",
+      options: ["Poliyen", "Arrian", "Gerodot", "Strabon"],
+      answer: 2,
+      note: "Tarixchi Gerodot og‘ir o‘lponlar va Akes daryosi suvi uchun qo‘shimcha to‘lov xalqni og‘ir ahvolga solganini yozgan."
+    },
+    {
+      topic: "Ahamoniylarga qarshi qo‘zg‘olonlar",
+      q: "Mil. avv. 522-yilda yuz bergan Marg‘iyona qo‘zg‘oloniga kim rahbarlik qilgan?",
+      options: ["Shiroq", "Frada", "Spitamen", "Oksiart"],
+      answer: 1,
+      note: "Mil. avv. 522-yildagi Marg‘iyona qo‘zg‘olonida Frada viloyat hukmdori deb e’lon qilingan."
+    },
+    {
+      topic: "Sak qahramoni",
+      q: "Mil. avv. 519/518-yillarda fors qo‘shinini suvsiz sahroga boshlab kirib, yurtini saqlab qolgan sak qahramoni kim?",
+      options: ["Spitamen", "To‘maris", "Frada", "Shiroq"],
+      answer: 3,
+      note: "Sak qahramoni Shiroq jonini qurbon qilib, dushman qo‘shinini suvsiz sahroda adashtirgan (Poliyen ma’lumoti)."
+    },
+    {
+      topic: "Spitamen qo‘zg‘oloni",
+      q: "Mil. avv. 329-yilda Spitamen boshchiligidagi qo‘zg‘olonchilar qaysi daryo bo‘yida yunon-makedon qo‘shinini tor-mor etgan?",
+      options: ["Sirdaryo (Yaksart)", "Politimet (Zarafshon)", "Amudaryo (Oks)", "Akes daryosi"],
+      answer: 1,
+      note: "Politimet (Zarafshon) bo‘yidagi jangda 2000 dan ortiq yunon-makedon jangchisi halok bo‘lgan."
+    },
+    {
+      topic: "Spitamen shaxsiyati",
+      q: "Rus olimi V.V. Grigoryev sug‘diylarda Spitamen boshchiligida nimani namoyon etgan yuraklar topilganini yozgan?",
+      options: [
+        "«Chaqirilmagan begonalarga qarshi xalq qasosi»ni",
+        "«Buyuk ipak yo‘li himoyasi»ni",
+        "«Zardushtiylik birligi»ni",
+        "«Shaharsozlik madaniyati»ni"
+      ],
+      answer: 0,
+      note: "V.V. Grigoryev sug‘diylarda «chaqirilmagan begonalarga qarshi xalq qasosi»ni namoyon etgan yuraklar topilganini ta’kidlagan."
+    },
+    {
+      topic: "«Oq kiyimlilar» qo‘zg‘oloni",
+      q: "Muqannaning asl ismi nima bo‘lgan va u qayerdan chiqqan?",
+      options: [
+        "Hoshim ibn Hakim, Marv yaqinidagi Koza qishlog‘idan",
+        "Abu Muslim, Xuroson markazidan",
+        "Sumbod, Nishopur shahridan",
+        "Jabroil ibn Yahyo, Kesh viloyatidan"
+      ],
+      answer: 0,
+      note: "Muqanna (Hoshim ibn Hakim) Marv yaqinidagi Koza qishlog‘idan bo‘lib, yuziga niqob tutgani uchun shu laqabni olgan."
+    },
+    {
+      topic: "«Oq kiyimlilar» qo‘zg‘oloni",
+      q: "769-yilda Muqanna 36 muridi bilan qaysi shaharga kelib, Som qal’asini qarorgohga aylantirgan?",
+      options: ["Buxoro", "Samarqand", "Kesh", "Choch"],
+      answer: 2,
+      note: "769-yilda Muqanna 36 muridi bilan Keshga kelib, Som qal’asini o‘z qarorgohiga aylantirgan."
+    },
+    {
+      topic: "Mo‘g‘ul bosqiniga qarshi kurash",
+      q: "1220-yilda Xo‘jand hokimi Temur Malik Sirdaryodagi oroldan Gurganjga qancha kemada tunda yorib o‘tgan?",
+      options: ["12 kemada", "50 kemada", "70 kemada", "100 kemada"],
+      answer: 2,
+      note: "Temur Malik 70 kemada tunda suzib, Banokatdagi zanjirni yorib o‘tgan va Gurganjga yetib borgan."
+    },
+    {
+      topic: "Gurganj mudofaasi",
+      q: "«Yo Vatan, yo sharofatli o‘lim» shiori bilan 1221-yilda Gurganj mudofaasida halok bo‘lgan 76 yoshli shayx kim?",
+      options: ["Shamsiddin Mahbubiy", "Najmiddin Kubro", "Ko‘kxon", "Mahmud Tarobiy"],
+      answer: 1,
+      note: "Najmiddin Kubro taslim bo‘lish taklifini rad etib, «Yo Vatan, yo sharofatli o‘lim» shiori bilan jangda halok bo‘lgan."
+    },
+    {
+      topic: "Jaloliddin Manguberdi",
+      q: "1221-yil kuzida Jaloliddin Manguberdi mo‘g‘ul qo‘shinining «yengilmaslik» afsonasini qaysi jangda barbod qilgan?",
+      options: ["Hind daryosi jangida", "Parvon jangida", "O‘tror mudofaasida", "Karmana jangida"],
+      answer: 1,
+      note: "1221-yil kuzidagi Parvon g‘alabasi mo‘g‘ullarning «yengilmaslik» afsonasini yo‘qqa chiqargan."
+    },
+    {
+      topic: "Mahmud Tarobiy qo‘zg‘oloni",
+      q: "1238-yilda Buxoroda mo‘g‘ullar zulmiga qarshi boshlangan hunarmandlar qo‘zg‘oloniga kim rahbarlik qilgan?",
+      options: ["Mahmud Tarobiy", "Temur Malik", "Ko‘kxon", "Ilyosxo‘ja"],
+      answer: 0,
+      note: "1238-yilda g‘alvir yasovchi hunarmand Mahmud Tarobiy boshchiligida qo‘zg‘olon ko‘tarilgan."
+    },
+    {
+      topic: "Amir Temur hayoti",
+      q: "Amir Temur qachon va qayerda tavallud topgan?",
+      options: [
+        "1336-yil 9-aprelda, Kesh yaqinidagi Xo‘ja Ilg‘or qishlog‘ida",
+        "1370-yil 10-aprelda, Samarqand shahrida",
+        "1336-yil 18-fevralda, Balx viloyatida",
+        "1362-yil 9-aprelda, Seyiston o‘lkasida"
+      ],
+      answer: 0,
+      note: "Amir Temur 1336-yil 9-aprelda Kesh yaqinidagi Xo‘ja Ilg‘or qishlog‘ida barlos amiri Tarag‘ay oilasida tug‘ilgan."
+    },
+    {
+      topic: "«Temur tuzuklari»",
+      q: "«Temur tuzuklari»ga ko‘ra, saltanat ishlarining necha ulushi mashvarat, tadbir va kengashga, necha ulushi qilichga tayanadi?",
+      options: [
+        "Yetti ulushi kengashga, uch ulushi qilichga",
+        "To‘qqiz ulushi kengashga, bir ulushi qilichga",
+        "Sakkiz ulushi kengashga, ikki ulushi qilichga",
+        "Besh ulushi kengashga, besh ulushi qilichga"
+      ],
+      answer: 1,
+      note: "«Saltanat ishlarining to‘qqiz ulushi mashvarat, tadbir va kengashga, bir ulushi qilichga tayanadi»."
+    },
+    {
+      topic: "Amir Temur yurishlari",
+      q: "1402-yil 20-iyuldagi Ankara jangidagi Amir Temur g‘alabasining tarixiy ahamiyati nimada?",
+      options: [
+        "Oltin O‘rdaga hal qiluvchi zarba berildi",
+        "Turklarning G‘arbiy Yevropaga hujumini taxminan 50 yilga orqaga surdi",
+        "Xitoyga yurish muvaffaqiyatli yakunlandi",
+        "Dehli shahri zabt etildi"
+      ],
+      answer: 1,
+      note: "Boyazid Yildirim ustidan qozonilgan Ankara g‘alabasi turklarning G‘arbiy Yevropaga hujumini ~50 yilga orqaga surgan."
+    },
+    {
+      topic: "Harbiy mahorat",
+      q: "Amir Temur ilk bor 1391-yilgi Kunduzcha jangida qo‘llagan «yetti qo‘l» jang tartibida markaziy qo‘mondonlik qismi nima deb atalgan?",
+      options: ["Qorovul", "Manglay", "Qo‘l", "Zaxira"],
+      answer: 2,
+      note: "«Yetti qo‘l» tarkibi: Qorovul, Manglay, Qo‘l (markaz), Barong‘or (o‘ng qanot), Javong‘or (chap qanot) va Zaxira."
+    },
+    {
+      topic: "Diplomatiya",
+      q: "1403–1406-yillarda Samarqandda bo‘lib, kundalik yozib qoldirgan Kastiliya elchisi kim?",
+      options: ["Klavixo", "V.V. Grigoryev", "M.I. Ivanin", "Gerodot"],
+      answer: 0,
+      note: "Kastiliya elchisi Rui Gonsales de Klavixo 1403–1406-yillarda Samarqandda bo‘lib, qimmatli kundalik qoldirgan."
+    },
+    {
+      topic: "Mirzo Ulug‘bek faoliyati",
+      q: "Mirzo Ulug‘bek tomonidan uchta madrasa qaysi shaharlarda va qaysi yillarda qurdirilgan?",
+      options: [
+        "Buxoro (1417), Samarqand (1420), G‘ijduvon (1433)",
+        "Samarqand (1417), Hirot (1420), Buxoro (1433)",
+        "Kesh (1417), Samarqand (1424), Marv (1437)",
+        "Buxoro (1420), G‘ijduvon (1429), Toshkent (1433)"
+      ],
+      answer: 0,
+      note: "Mirzo Ulug‘bek Buxoro (1417), Samarqand (1420) va G‘ijduvon (1433) shaharlarida madrasalar barpo etgan."
+    },
+    {
+      topic: "Xotira va e’zoz (2026)",
+      q: "2026-yil 5-fevraldagi PQ-46 qaroriga muvofiq Amir Temur tavalludining necha yilligi nishonlanmoqda va qaysi oy «Amir Temur oyligi» etib belgilandi?",
+      options: [
+        "680 yilligi; mart oyi",
+        "690 yilligi; aprel oyi",
+        "700 yilligi; may oyi",
+        "685 yilligi; avgust oyi"
+      ],
+      answer: 1,
+      note: "PQ-46 qaroriga ko‘ra, 2026-yilda Amir Temur tavalludining 690 yilligi nishonlanadi va har yili aprel — «Amir Temur oyligi» hisoblanadi."
+    }
+  ];
+
+  const letters = ["A", "B", "C", "D"];
+  let score = 0;
+  let answered = 0;
+
+  const container = document.getElementById("quiz-container");
+  const progressText = document.getElementById("progress-text");
+  const percentText = document.getElementById("percent-text");
+  const progressFill = document.getElementById("progress-fill");
+  const scorePill = document.getElementById("score-pill");
+  const resultBox = document.getElementById("result-box");
+  const finalScore = document.getElementById("final-score");
+  const resultMsg = document.getElementById("result-msg");
+
+  function renderQuiz() {
+    container.innerHTML = "";
+    questions.forEach((item, qIndex) => {
+      const card = document.createElement("article");
+      card.className = "q-card";
+      card.id = `q-card-${qIndex}`;
+
+      const optionsHtml = item.options.map((opt, oIndex) => `
+        <button class="opt-btn" onclick="selectOption(${qIndex}, ${oIndex}, this)">
+          <span class="opt-letter">${letters[oIndex]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join("");
+
+      card.innerHTML = `
+        <div class="q-header">
+          <span class="q-num">${qIndex + 1}-savol</span>
+          <span class="q-topic">${item.topic}</span>
+        </div>
+        <div class="q-text">${item.q}</div>
+        <div class="options" id="opts-${qIndex}">
+          ${optionsHtml}
+        </div>
+        <div class="explanation" id="exp-${qIndex}">${item.note}</div>
+      `;
+
+      container.appendChild(card);
+    });
+  }
+
+  function selectOption(qIndex, selectedIndex, btnElement) {
+    const optsContainer = document.getElementById(`opts-${qIndex}`);
+    const buttons = optsContainer.querySelectorAll(".opt-btn");
+    const expBox = document.getElementById(`exp-${qIndex}`);
+    const correctIndex = questions[qIndex].answer;
+
+    buttons.forEach(btn => btn.disabled = true);
+    answered++;
+
+    if (selectedIndex === correctIndex) {
+      btnElement.classList.add("correct");
+      score++;
+      expBox.innerHTML = `✅ <strong>To‘g‘ri!</strong> ${questions[qIndex].note}`;
+    } else {
+      btnElement.classList.add("wrong");
+      buttons[correctIndex].classList.add("correct");
+      expBox.classList.add("wrong-note");
+      expBox.innerHTML = `💡 <strong>Izoh:</strong> ${questions[qIndex].note}`;
+    }
+
+    expBox.style.display = "block";
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const total = questions.length;
+    const pct = Math.round((answered / total) * 100);
+    progressText.textContent = `Bajarildi: ${answered} / ${total}`;
+    percentText.textContent = `${pct}%`;
+    progressFill.style.width = `${pct}%`;
+    scorePill.textContent = `Ball: ${score} / ${total}`;
+
+    if (answered === total) {
+      showFinalResult();
+    }
+  }
+
+  function showFinalResult() {
+    resultBox.style.display = "block";
+    finalScore.textContent = `${score} / ${questions.length}`;
+
+    if (score >= 18) {
+      resultMsg.textContent = "Mukammal natija! Mavzuni a’lo darajada o‘zlashtiribsiz.";
+    } else if (score >= 14) {
+      resultMsg.textContent = "Yaxshi natija! Bilimlaringiz mustahkam.";
+    } else {
+      resultMsg.textContent = "Yomon emas, lekin slaydlar bilan yana bir bor tanishib chiqish foydali bo‘ladi.";
+    }
+
+    resultBox.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function resetQuiz() {
+    score = 0;
+    answered = 0;
+    resultBox.style.display = "none";
+    updateProgress();
+    renderQuiz();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  renderQuiz();
+</script>
+
+</body>
+</html>
+```[cite: 1]
